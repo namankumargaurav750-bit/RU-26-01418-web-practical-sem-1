@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Event Registration - RISU TechFest 2026</title>
+    <!--
+        Practical 2 - Unit 2: HTML5 Web Page Development
+        Course: Web Development: HTML, CSS, and JavaScript (RU-100-01-00002-V2)
+        Student Name: Naman Kumar Gaurav
+        ERP No.: RU-26-01418
+    -->
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f2547 0%, #1d4ed8 55%, #38bdf8 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 28px 16px;
+            color: #1e293b;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 660px;
+            background: #ffffff;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 22px 50px rgba(15, 23, 42, 0.28);
+        }
+
+        header {
+            background: #0f2547;
+            color: #ffffff;
+            padding: 28px 34px 24px;
+            border-bottom: 4px solid #38bdf8;
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(56, 189, 248, 0.2);
+            color: #7dd3fc;
+            border: 1px solid rgba(125, 211, 252, 0.4);
+            font-size: 0.78rem;
+            font-weight: 600;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            padding: 4px 12px;
+            border-radius: 999px;
+            margin-bottom: 10px;
+        }
+
+        header h1 {
+            font-size: 1.75rem;
+            margin-bottom: 8px;
+            line-height: 1.25;
+        }
+
+        header p {
+            color: #cbd5e1;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        .event-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin-top: 14px;
+            font-size: 0.85rem;
+            color: #e0f2fe;
+        }
+
+        .event-meta span {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+
+        main {
+            padding: 28px 34px 24px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+
+        label.field-label {
+            display: block;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #0f172a;
+            margin-bottom: 6px;
+        }
+
+        .required-star {
+            color: #dc2626;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"],
+        input[type="date"] {
+            width: 100%;
+            padding: 10px 12px;
+            font-size: 0.95rem;
+            color: #0f172a;
+            background: #f8fafc;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 8px;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+        }
+
+        input[type="text"]:focus,
+        input[type="email"]:focus,
+        input[type="tel"]:focus,
+        input[type="date"]:focus {
+            outline: none;
+            border-color: #1d4ed8;
+            background: #ffffff;
+            box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.15);
+        }
+
+        fieldset {
+            border: 1.5px solid #cbd5e1;
+            border-radius: 10px;
+            padding: 14px 16px 12px;
+            margin-bottom: 18px;
+            background: #f8fafc;
+        }
+
+        legend {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #0f172a;
+            padding: 0 8px;
+        }
+
+        .radio-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 6px;
+        }
+
+        .radio-option {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 9px 12px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            color: #1e293b;
+            transition: border-color 0.2s ease, background 0.2s ease;
+        }
+
+        .radio-option:hover {
+            border-color: #2563eb;
+            background: #eff6ff;
+        }
+
+        .radio-option input[type="radio"] {
+            accent-color: #1d4ed8;
+            width: 16px;
+            height: 16px;
+            cursor: pointer;
+        }
+
+        .terms-box {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            background: #eff6ff;
+            border: 1px solid #bfdbfe;
+            border-radius: 8px;
+            padding: 12px 14px;
+            margin-bottom: 22px;
+            font-size: 0.88rem;
+            color: #1e3a8a;
+            line-height: 1.45;
+        }
+
+        .terms-box input[type="checkbox"] {
+            accent-color: #1d4ed8;
+            width: 17px;
+            height: 17px;
+            margin-top: 2px;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .terms-box label {
+            cursor: pointer;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 12px;
+        }
+
+        button {
+            flex: 1;
+            padding: 12px 18px;
+            font-size: 0.96rem;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            border: none;
+            transition: transform 0.15s ease, background 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        button:active {
+            transform: translateY(1px);
+        }
+
+        button[type="submit"] {
+            background: #1d4ed8;
+            color: #ffffff;
+            box-shadow: 0 4px 12px rgba(29, 78, 216, 0.3);
+        }
+
+        button[type="submit"]:hover {
+            background: #1e40af;
+        }
+
+        button[type="reset"] {
+            background: #e2e8f0;
+            color: #1e293b;
+        }
+
+        button[type="reset"]:hover {
+            background: #cbd5e1;
+        }
+
+        footer {
+            background: #f1f5f9;
+            border-top: 1px solid #e2e8f0;
+            padding: 13px 24px;
+            text-align: center;
+            font-size: 0.82rem;
+            color: #475569;
+        }
+
+        @media (max-width: 560px) {
+            header, main {
+                padding: 22px 20px;
+            }
+            .form-grid,
+            .radio-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Event Heading and Short Description -->
+        <header>
+            <span class="badge">Rungta International Skills University, Bhilai</span>
+            <h1>RISU TechFest 2026 &ndash; Event Registration</h1>
+            <p>
+                Join our annual inter-college innovation and technology festival! Showcase your
+                coding, web development, design, and problem-solving skills to win exciting prizes
+                and certificates.
+            </p>
+            <div class="event-meta">
+                <span>Date: 15th January 2027</span>
+                <span>Venue: Main Auditorium</span>
+                <span>Entry: Free for Students</span>
+            </div>
+        </header>
+
+        <!-- HTML5 Registration Form -->
+        <main>
+            <form action="#" method="post">
+                <div class="form-grid">
+                    <!-- Participant Name -->
+                    <div class="form-group full-width">
+                        <label class="field-label" for="participant-name">
+                            Participant Full Name <span class="required-star">*</span>
+                        </label>
+                        <input
+                            type="text"
+                            id="participant-name"
+                            name="participant_name"
+                            placeholder="Enter your full name"
+                            minlength="3"
+                            required
+                        >
+                    </div>
+
+                    <!-- Email Address -->
+                    <div class="form-group">
+                        <label class="field-label" for="email">
+                            Email Address <span class="required-star">*</span>
+                        </label>
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            placeholder="example@domain.com"
+                            required
+                        >
+                    </div>
+
+                    <!-- Phone Number -->
+                    <div class="form-group">
+                        <label class="field-label" for="phone">
+                            Phone Number <span class="required-star">*</span>
+                        </label>
+                        <input
+                            type="tel"
+                            id="phone"
+                            name="phone"
+                            placeholder="10-digit mobile number"
+                            pattern="[0-9]{10}"
+                            title="Please enter a valid 10-digit phone number"
+                            required
+                        >
+                    </div>
+
+                    <!-- Date of Birth -->
+                    <div class="form-group full-width">
+                        <label class="field-label" for="dob">
+                            Date of Birth <span class="required-star">*</span>
+                        </label>
+                        <input
+                            type="date"
+                            id="dob"
+                            name="dob"
+                            max="2012-12-31"
+                            required
+                        >
+                    </div>
+                </div>
+
+                <!-- Event Category Selection using Radio Buttons -->
+                <fieldset>
+                    <legend>Select Event Category <span class="required-star">*</span></legend>
+                    <div class="radio-grid">
+                        <label class="radio-option" for="cat-web">
+                            <input type="radio" id="cat-web" name="event_category" value="Web Development Hackathon" required checked>
+                            <span>Web Dev Hackathon</span>
+                        </label>
+                        <label class="radio-option" for="cat-coding">
+                            <input type="radio" id="cat-coding" name="event_category" value="Competitive Coding">
+                            <span>Competitive Coding</span>
+                        </label>
+                        <label class="radio-option" for="cat-uiux">
+                            <input type="radio" id="cat-uiux" name="event_category" value="UI/UX Design Challenge">
+                            <span>UI/UX Design Challenge</span>
+                        </label>
+                        <label class="radio-option" for="cat-quiz">
+                            <input type="radio" id="cat-quiz" name="event_category" value="Tech Quiz">
+                            <span>Tech Quiz</span>
+                        </label>
+                    </div>
+                </fieldset>
+
+                <!-- Terms and Conditions Checkbox -->
+                <div class="terms-box">
+                    <input type="checkbox" id="terms" name="terms" required>
+                    <label for="terms">
+                        I confirm that the details provided above are accurate and I agree to abide
+                        by all the <strong>event terms, rules, and guidelines</strong> set by the
+                        organizers.
+                    </label>
+                </div>
+
+                <!-- Submit and Reset Buttons -->
+                <div class="button-group">
+                    <button type="submit">Submit Registration</button>
+                    <button type="reset">Reset Form</button>
+                </div>
+            </form>
+        </main>
+
+        <footer>
+            Practical 2 &ndash; Unit 2: HTML5 Web Page Development |
+            <strong>Naman Kumar Gaurav</strong> | ERP No.: <strong>RU-26-01418</strong> |
+            Course Code: RU-100-01-00002-V2
+        </footer>
+    </div>
+</body>
+</html>

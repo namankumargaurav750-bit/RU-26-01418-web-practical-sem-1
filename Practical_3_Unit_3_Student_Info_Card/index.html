@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Information Card - Naman Kumar Gaurav</title>
+    <!-- External CSS Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!--
+        Practical 3 - Unit 3: CSS
+        Course: Web Development: HTML, CSS, and JavaScript (RU-100-01-00002-V2)
+        Student Name: Naman Kumar Gaurav
+        ERP No.: RU-26-01418
+    -->
+
+    <main class="page-wrapper">
+        <article class="student-card" aria-label="Student Information Card">
+            <!-- Top University Header Banner -->
+            <header class="card-header">
+                <p class="university-tag">Rungta International Skills University, Bhilai</p>
+                <p class="dept-tag">School of Computer Science and Engineering</p>
+            </header>
+
+            <!-- Student Photograph and Identity -->
+            <section class="card-body">
+                <div class="photo-frame">
+                    <img src="images/profile.jpeg" alt="Photograph of Naman Kumar Gaurav">
+                </div>
+
+                <div class="identity">
+                    <span class="erp-badge">ERP No.: RU-26-01418</span>
+                    <h1 class="student-name">Naman Kumar Gaurav</h1>
+                    <p class="program-title">B.Tech &ndash; Computer Science &amp; Engineering</p>
+                </div>
+
+                <!-- Course Details Grid -->
+                <div class="details-grid">
+                    <div class="detail-item">
+                        <span class="label">Course</span>
+                        <span class="value">Web Development: HTML, CSS, and JavaScript</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="label">Course Code</span>
+                        <span class="value">RU-100-01-00002-V2</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="label">ERP Number</span>
+                        <span class="value">RU-26-01418</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="label">Session</span>
+                        <span class="value">2026</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="label">Status</span>
+                        <span class="value status-active">Active Student</span>
+                    </div>
+                </div>
+            </section>
+
+            <footer class="card-footer">
+                <span>Academic ID Card &bull; Session 2026</span>
+                <span class="verified-mark">&#10003; Verified</span>
+            </footer>
+        </article>
+    </main>
+</body>
+</html>
